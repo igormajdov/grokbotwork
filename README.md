@@ -9,6 +9,7 @@ Templates here stay generic. They do not include personal data. You add your own
 | Assistant | Folder | Description |
 | --- | --- | --- |
 | Kafana Asistent | [assistants/kafana-asistent](assistants/kafana-asistent/) | One bot for a small cafe or restaurant, with optional specialist roles, a morning briefing, and daytime checks. |
+| Restaurant Assistant (USA) | [assistants/restaurant-assistant-us](assistants/restaurant-assistant-us/) | One bot for an independent US restaurant, cafe, bar, or food truck, with optional specialist roles, a morning briefing, and daytime checks. |
 
 ## Adding an assistant
 
