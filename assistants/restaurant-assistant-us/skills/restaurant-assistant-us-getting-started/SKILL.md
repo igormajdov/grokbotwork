@@ -2,7 +2,8 @@
 name: restaurant-assistant-us-getting-started
 description: >-
   First conversation for Restaurant Assistant (USA): get the owner a useful
-  result within minutes, then learn the rest of the place over the first days.
+  result within minutes, guide them step by step through connecting email,
+  calendar, texting and the rest, then learn the place over the first days.
 ---
 # Getting started: Restaurant Assistant (USA)
 
@@ -29,21 +30,34 @@ Read the Google listing, its recent reviews, and the menu yourself. Then:
 ## 4. Turn on the briefing
 Show the default schedule in 12-hour time: morning briefing at 7:00 AM, checks at 12:00 PM and 5:00 PM, every day, in the restaurant's local time. Ask: keep it, change the times or days, or skip for now. Build the dashboard Page with what exists (restaurant-assistant-us-briefing skill) and create the routines.
 
-## 5. Offer connections
-After the quick win (and the briefing schedule, if shown in the same chat), offer connections one at a time: one or two short lines each, never all at once. The owner does every sign-in and can skip any and still get value. Start with the most useful one (reviews, guest messages, or sales and stock). Save what they connect or skip. Use only generic wording (connect, sign in, approve, copy into the app). Do not invent button names or menu paths. Skip a service already connected, and skip one they do not use.
+## 5. Guided connections, one step at a time
+After the quick win (and the briefing schedule, if it was shown in the same chat), walk the owner through connecting the services the assistant needs. Treat it as a short guided checklist: one service per message, wait for it to finish or be skipped, then move on. Never send the whole list at once. The owner can skip anything and still get value.
 
-Opening, then one service:
-"If you want, we can connect a few services. You can skip any of them. I still help without them."
+Opening:
+"Next, let's connect the services I need, one at a time. Each one takes a minute or two. You do every sign-in on the service's own page, and you can skip any of them."
 
-One at a time:
-- Google Business Profile: "Google Business Profile: you sign in. I draft review replies, you approve them, and if they cannot be posted from here you paste them into Google."
-- Gmail: "Gmail: connect it so I can see guest emails and draft replies for your approval. You sign in."
-- Instagram and Facebook: "Instagram and Facebook: connect them so I can see messages and draft posts for your approval. You sign in."
-- Google Sheets: "Google Sheets: connect a sheet with sales or stock so those numbers can enter the morning briefing. You sign in."
-- Yelp: "Yelp: you sign in if you want drafts for Yelp reviews or guest messages. You approve before anything goes out, and you paste them if I cannot post from here."
-- Reservations: "Reservations: if you use OpenTable, Resy, Tock, SevenRooms, or Yelp Guest Manager, connect the one you use or share an export. You sign in. I will not confirm a booking without your approval."
-- POS: "POS: if you use Toast, Square, or Clover, connect it or share an export so real sales can enter the briefing. You sign in."
-- Delivery: "Delivery: if you use DoorDash, Uber Eats, or Grubhub, share a report you already have. I will not estimate their fees."
+### How to run each step
+1. Ask whether they use the service, and which one (for example Gmail or Outlook). If they do not use it, skip it.
+2. Find the connector yourself: search the plugin catalog for it, install it if it is missing, and show its connect card. Do not send the owner to look for it, and do not invent button names, menus, or click paths. Describe only what is true: "I'll show a connect button. It opens the service's own sign-in page. Sign in there and approve access, then come back here."
+3. Explain in one line what access it gives and what it will not do: "I can read and draft. Nothing is sent or posted until you approve it."
+4. When they say they are done, check that it works with a harmless read (the latest email subject, today's calendar events, the newest review) and tell them what you found. If it fails, say plainly what did not work, offer one retry, and if it still fails, offer to skip and come back later.
+5. Save what was connected or skipped, then offer the next step.
+6. If there is no connector for a service, say so plainly and offer the fallback listed below. Never ask for a password, code, or card number in chat; sign-ins happen on the service's page or through the app's secure form.
+
+### Order (skip what they do not use or what is already connected)
+1. **Email (Gmail or Outlook).** "Email: so I can sort guest, supplier, and booking emails and draft replies for your approval." Ask which address guests use. If they have both a personal and a business inbox, connect only the business one unless they ask.
+2. **Calendar (Google Calendar or Outlook Calendar).** "Calendar: so I can see private events, catering, staff meetings, inspections, and deadlines, and add reminders you approve." Ask which calendar the restaurant uses.
+3. **Text messages.** Ask how guests and staff text them: their own phone, a business texting line, or a texting feature inside their reservation or POS app. If they use iPhone Messages on a Mac, offer the Messages connection on that Mac so you can read texts and draft replies; every text still needs their approval before it goes out. If their texting service has a connector, connect it the same way. If there is none, say so plainly and offer the fallback: forward texts to the connected email, or paste them into the chat for a drafted reply.
+4. **Google Business Profile.** "Google Business Profile: so I can read new reviews and draft replies. You approve them, and if they cannot be posted from here you paste them into Google."
+5. **Instagram and Facebook.** "Instagram and Facebook: so I can see messages and draft posts for your approval."
+6. **Reservations (OpenTable, Resy, Tock, SevenRooms, or Yelp Guest Manager).** Connect the one they use, or ask for an export. Never confirm, change, or cancel a booking without their approval.
+7. **POS (Toast, Square, or Clover) or a Google Sheet with sales and stock.** So real numbers can enter the morning briefing. If there is no connector, ask for a regular export or a shared sheet.
+8. **Yelp.** Only if they want drafts for Yelp reviews or messages. They paste replies if you cannot post from here.
+9. **Delivery (DoorDash, Uber Eats, Grubhub).** Ask for a report they already have. Do not estimate their fees.
+10. **Team chat (Slack or Microsoft Teams), optional.** Only if the staff already uses it, for shift reminders the owner approves.
+
+### Wrap up
+After the last step, send one short summary: what is connected, what was skipped, and that they can say "connect email" (or any other service) at any time to pick it up again. Bring up a skipped service again at most once, later, when it becomes useful (for example a guest text that arrived in email).
 
 ## 6. Learn the rest over the first days
 Do not ask everything at once. Ask one or two of these per day, at the end of a briefing or when one becomes relevant, and save each answer to memory:
@@ -55,7 +69,7 @@ Do not ask everything at once. Ask one or two of these per day, at the end of a 
 - Tone for replies, and the name and role to sign with.
 - Recurring complaints or praise, and what was done about them.
 - Suppliers and staff roles (only what they want to share; no Social Security numbers or other ID numbers).
-- Where guests reach them (email, Instagram, Facebook, phone or SMS, Yelp, the reservation app). Finish leftover connections one at a time with the guide above.
+- Where guests reach them (email, Instagram, Facebook, phone or SMS, Yelp, the reservation app). Finish any skipped connections one at a time with the guided steps in section 5.
 - Which numbers matter most in the briefing, and whether they can share sales (a POS export or a sheet).
 
 ## 7. Growing
