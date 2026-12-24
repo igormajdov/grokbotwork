@@ -6,7 +6,7 @@ Public repository of generic assistant templates (see [README.md](README.md) for
 
 ## Working with several AI agents
 
-Shared multi-agent standard v1 (2026-12-20). The same section is in every one of the owner's repositories, so an agent that learns it once can work anywhere.
+Shared multi-agent standard v1 (2026-12-20, branch names updated 2026-12-23). The same section is in every one of the owner's repositories, so an agent that learns it once can work anywhere.
 
 This repo is shared by Claude, Codex (ChatGPT), Grok, Cursor and any other agent the owner starts. **This file is the one source of rules.** CLAUDE.md, GROK.md and similar files only point here. If a tool-specific file disagrees with this one, this one wins.
 
@@ -16,7 +16,7 @@ This repo is shared by Claude, Codex (ChatGPT), Grok, Cursor and any other agent
 
 1. Run `git fetch origin` and branch from the latest `origin/main`. Look at open pull requests and issues for work on the same files.
 2. Claim the work before editing: comment on the issue (open one if there is none) with `CLAIM | agent | task | branch | files`. Name the agent even though every agent uses the same GitHub login. If another agent has an open claim or open pull request on the same files, do not start; ask the owner.
-3. Use one branch per change, named `<agent>/<issue>-<short-name>`, for example `claude/12-login-screen` or `codex/fix-export-crash`. Never commit straight to `main`.
+3. Use one branch per change. **Its name starts with the GitHub issue number**, whether the issue is a story, a bug or a chore: `<issue>-<agent>-<short-name>`, for example `12-claude-login-screen` or `57-codex-export-crash`. If the task has no issue, open a small one first. Do this even if your session was given another branch name; only if pushing the numbered name is refused, use the given one and put the number in the pull request title, like `(#12)`. Never commit straight to `main`.
 
 ### While you work
 
